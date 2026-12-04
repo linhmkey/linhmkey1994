@@ -320,3 +320,67 @@ label.search { display: block; }
 }
 .topbar .admin-btn { order: 3; }
 .base-tiles { filter: saturate(.82) brightness(1.03); }
+
+/* ---------- Gọn hơn trên điện thoại ---------- */
+@media (max-width: 899px) {
+  :root { --top: calc(env(safe-area-inset-top, 0px) + 8px); }
+  .topbar { left: 8px; right: 8px; padding: 5px; gap: 6px; border-radius: 16px; }
+  .icon-btn { width: 34px; height: 34px; border-radius: 11px; }
+  .icon-btn svg { width: 17px; height: 17px; }
+  .brand-kicker { font-size: .85rem; }
+  .brand strong { font-size: .95rem; }
+  .areas { gap: 5px; padding: 0; }
+  .area { height: 30px; font-size: .74rem; gap: 5px; padding: 0 8px; }
+  .area i { width: 8px; height: 8px; flex-basis: 8px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--a) 25%, transparent); }
+  .chips { gap: 6px; padding: 0 8px 6px; }
+  .chip { height: 30px; padding: 0 10px 0 8px; font-size: .76rem; gap: 5px; box-shadow: 0 2px 8px rgba(20,58,52,.12); }
+  .chip .em { font-size: .9rem; }
+  .chip small { font-size: .68rem; }
+  .map-ctrl { right: 8px; border-radius: 12px; top: calc(var(--below-top, 110px) + 44px); }
+  .map-ctrl button { width: 34px; height: 34px; }
+  .map-ctrl svg { width: 17px; height: 17px; }
+  #zoom-in, #zoom-out { display: none; }
+  .map-ctrl #fit-btn { border-top: 0; }
+
+  .pin { width: 24px; height: 24px; border-width: 1.5px; }
+  .pin .glyph { font-size: 12px; }
+  .pin .glyph img { width: 13px; height: 13px; }
+  .pin .n { font-size: 11px; }
+  .pin-label { top: 29px; font-size: 10.5px; max-width: 110px; }
+  .zoom-far .pin { transform: rotate(-45deg) scale(.85); }
+
+  body.sheet-peek .sheet { --peek: 104px; }
+  body.sheet-half .sheet { --peek: 42%; }
+  .sheet { border-radius: 18px 18px 0 0; }
+  .handle { height: 20px; }
+  .sheet-scroll { padding: 0 12px calc(env(safe-area-inset-bottom, 0px) + 18px); }
+  .tabs { margin-bottom: 8px; padding: 3px; border-radius: 12px; }
+  .tabs button { height: 34px; font-size: .82rem; }
+  .search { margin-bottom: 8px; }
+  .search input { height: 40px; border-radius: 12px; }
+  .list { gap: 8px; }
+  .pcard { padding: 7px; gap: 10px; border-radius: 14px; }
+  .pcard .th { flex-basis: 52px; width: 52px; height: 52px; border-radius: 10px; font-size: 22px; }
+  .pcard b { font-size: .88rem; }
+  .pcard small { font-size: .74rem; }
+  .cat-tag { font-size: .68rem; }
+  .hero { height: 170px; margin: 0 0 10px; border-radius: 14px; }
+  .d-title { font-size: 1.2rem; }
+  .actions { gap: 6px; margin-top: 12px; }
+  .act { padding: 8px 2px; font-size: .68rem; border-radius: 12px; gap: 4px; }
+  .act i { width: 32px; height: 32px; }
+  .act i svg { width: 16px; height: 16px; }
+  .phone-row { padding: 9px 11px; }
+  .phone-row b { font-size: .95rem; }
+  .btn { height: 36px; padding: 0 12px; font-size: .8rem; }
+  .d-note { padding: 10px 12px; font-size: .9rem; }
+  .section-title { font-size: .98rem; margin: 14px 2px 8px; }
+  .stats { gap: 6px; margin: 10px 0; }
+  .stat { padding: 8px 4px; }
+  .stat b { font-size: 1rem; }
+  .modes button { height: 34px; font-size: .76rem; }
+  .stop .num { flex-basis: 28px; width: 28px; height: 28px; font-size: .8rem; }
+  .leg { margin-left: 13px; font-size: .74rem; }
+  .leaflet-bottom { bottom: 104px; }
+  body.sheet-half .leaflet-bottom { bottom: 42%; }
+}
