@@ -5,7 +5,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var EMOJIS = ["🏠", "🏨", "🛏️", "🍜", "🍲", "🦐", "🍽️", "☕", "🧋", "🍸", "🍺", "🅿️", "⛽", "📸", "🏖️", "⛰️", "🏜️", "🛕", "⛪", "🎡", "🛍️", "🏪", "💆", "🏥", "🚌", "🛵", "⭐", "📍"];
   var COLORS = ["#2a9d8f", "#3a86c8", "#457b9d", "#e05a6d", "#f08a24", "#f4a261", "#d4a017", "#8e6bbf", "#a0703f", "#1f7a6c"];
-  var TILE = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
+  var TILE = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
   var CENTER = [10.9678946, 108.0377487];
 
   var token = "", me = "", db = null, tab = "places", filter = { q: "", cat: "" };
@@ -105,7 +105,7 @@
   function bindClose() { $$("[data-close]", $("#modal")).forEach(function (b) { b.onclick = closeModal; }); }
   function miniMap(el, ll, zoom, onPick) {
     var m = L.map(el, { zoomControl: true, attributionControl: false }).setView(ll ? [ll.lat, ll.lng] : CENTER, ll ? (zoom || 16) : 11);
-    L.tileLayer(TILE, { maxZoom: 20, subdomains: "abcd" }).addTo(m);
+    L.tileLayer(TILE, { maxZoom: 19, attribution: "&copy; OpenStreetMap" }).addTo(m);
     var mk = null;
     function set(p, pan) { if (!mk) mk = L.marker([p.lat, p.lng], { draggable: true }).addTo(m).on("dragend", function () { var q = mk.getLatLng(); onPick({ lat: +q.lat.toFixed(7), lng: +q.lng.toFixed(7) }); }); else mk.setLatLng([p.lat, p.lng]); if (pan) m.setView([p.lat, p.lng], Math.max(m.getZoom(), 16)); }
     if (ll && onPick) set(ll);
@@ -405,7 +405,7 @@
   var storageWarning = "";
 
   function start(info) {
-    storageWarning = info && info.storage === false ? "⚠️ Chưa cấu hình lưu trữ: hãy thêm biến môi trường GITHUB_TOKEN trên Vercel (xem README). Bạn vẫn xem được dữ liệu nhưng chưa lưu được thay đổi." : "";
+    storageWarning = info && info.storage === false ? "⚠️ Chưa kết nối lưu trữ GitHub (kiểm tra biến GITHUB_TOKEN và kết nối repo trên Vercel, xem README). Bạn vẫn xem được dữ liệu nhưng chưa lưu được thay đổi." : "";
     $("#login").hidden = true; $("#app").hidden = false;
     loadDb().then(function () { status("Đã tải dữ liệu"); render(); }).catch(function () { toast("Không tải được dữ liệu", true); });
   }

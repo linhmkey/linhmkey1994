@@ -29,7 +29,7 @@ async function saveAuth(auth) {
 
 function secret() {
   const s = process.env.SESSION_SECRET || process.env.GITHUB_TOKEN || (store.LOCAL ? "local-dev-secret" : "");
-  if (!s) throw new Error("Chưa cấu hình GITHUB_TOKEN trên Vercel");
+  if (!s) throw new Error(store.missing() || "Thiếu khoá bí mật");
   return crypto.createHash("sha256").update("map-local:" + s).digest();
 }
 function sign(payload) {

@@ -11,7 +11,7 @@ module.exports = async function handler(req, res) {
       return A.send(res, 200, { ok: true, email: r.auth.email, storage: store.configured() }, { "Cache-Control": "no-store" });
     }
     if (req.method !== "POST") return A.send(res, 405, { error: "Method not allowed" });
-    if (!store.configured()) return A.send(res, 503, { error: "Chưa cấu hình GITHUB_TOKEN trên Vercel" });
+    if (!store.configured()) return A.send(res, 503, { error: store.missing() });
     const body = await A.readJson(req);
     const email = String(body.email || "").trim().toLowerCase();
     const auth = await A.loadAuth();

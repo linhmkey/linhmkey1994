@@ -77,16 +77,15 @@
 
   /* ---------- Bản đồ ---------- */
   var map = L.map("map", { zoomControl: false, attributionControl: true, tap: true }).setView([DEFAULT_CENTER.lat, DEFAULT_CENTER.lng], DEFAULT_CENTER.zoom);
-  // CARTO cần trang chạy trên web (Vercel). Khi mở file trực tiếp trên máy, dùng nền Esri để không bị báo "API key required".
+  // Nền bản đồ miễn phí, không cần API key: OpenStreetMap khi chạy trên web, Esri khi mở file trực tiếp trên máy.
   var baseLayer = (FILE
-    ? L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "&copy; Esri, OpenStreetMap" })
-    : L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-        maxZoom: 20, subdomains: "abcd", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
-      })).addTo(map);
+    ? L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, className: "base-tiles", attribution: "&copy; Esri, OpenStreetMap" })
+    : L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, className: "base-tiles", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' })
+  ).addTo(map);
   var satLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
     maxZoom: 19, attribution: "Ảnh vệ tinh &copy; Esri"
   });
-  var satLabels = FILE ? L.layerGroup() : L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png", { maxZoom: 20, subdomains: "abcd" });
+  var satLabels = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 });
   map.attributionControl.setPrefix(false);
 
   function zoomClasses() {

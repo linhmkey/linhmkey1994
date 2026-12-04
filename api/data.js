@@ -32,7 +32,7 @@ module.exports = async function handler(req, res) {
     if (req.method === "PUT" || req.method === "POST") {
       const auth = await checkAdmin(req);
       if (!auth.ok) return send(res, auth.status, { error: auth.error });
-      if (!store.configured()) return send(res, 503, { error: "Chưa cấu hình GITHUB_TOKEN trên Vercel" });
+      if (!store.configured()) return send(res, 503, { error: store.missing() });
       const body = await readJson(req);
       if (!body || !body.db) return send(res, 400, { error: "Thiếu dữ liệu" });
       const curBuf = await store.readFile(DB);

@@ -319,3 +319,4 @@ label.search { display: block; }
   .area i { flex: 0 0 10px; }
 }
 .topbar .admin-btn { order: 3; }
+.base-tiles { filter: saturate(.82) brightness(1.03); }

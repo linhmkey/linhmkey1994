@@ -62,42 +62,6 @@ npm run dev     # mở http://localhost:3000 — đăng nhập bằng tài kho�
 
 ## Ghi chú kỹ thuật
 
-- Bản đồ: Leaflet (đóng gói sẵn trong `vendor/`), nền bản đồ CARTO/OpenStreetMap, ảnh vệ tinh Esri — đều miễn phí, không cần API key.
+- Bản đồ: Leaflet (đóng gói sẵn trong `vendor/`), nền bản đồ OpenStreetMap, ảnh vệ tinh Esri — đều miễn phí, không cần API key.
 - Chỉ đường giữa các điểm: dịch vụ OSRM miễn phí (routing.openstreetmap.de). Nếu dịch vụ tạm lỗi, trang hiện khoảng cách ước tính bằng nét đứt.
 - Nút “Chỉ đường” / “Google Maps” mở thẳng ứng dụng Google Maps trên điện thoại.
-
-
-Bước 1: Đưa code lên GitHub
-
-Vào github.com/new, đặt tên repo (vd. thoai-mai-house), chọn Private, bấm Create repository.
-Ở trang repo vừa tạo, bấm uploading an existing file.
-Giải nén zip, mở thư mục thoai-mai-house-map, chọn tất cả file và thư mục bên trong rồi kéo vào trang. Lưu ý kéo nội dung bên trong, không kéo cả thư mục ngoài cùng.
-Bấm Commit changes.
-
-Bước 2: Tạo GITHUB_TOKEN
-
-Vào github.com/settings/personal-access-tokens/new
-Token name: map-local. Expiration: chọn No expiration (hoặc 1 năm).
-Repository access: chọn Only select repositories, rồi chọn repo thoai-mai-house.
-Permissions → Repository permissions → Contents: chọn Read and write.
-Bấm Generate token và sao chép ngay chuỗi bắt đầu bằng github_pat_…, vì GitHub chỉ hiện chuỗi này một lần.
-
-Bước 3: Kết nối Vercel với repo
-• Nếu đã có project linhmkey86 trên Vercel: vào project đó, chọn Settings → Git → Connect Git Repository, chọn GitHub rồi chọn repo thoai-mai-house.
-• Nếu chưa có: vào vercel.com/new, bấm Import cạnh repo thoai-mai-house. Framework Preset để Other, rồi bấm Deploy.
-
-Bước 4: Dán token vào Vercel
-
-Trong project trên Vercel, vào Settings → Environment Variables.
-Key: GITHUB_TOKEN. Value: dán chuỗi github_pat_…. Environments: tick cả 3 ô rồi bấm Save.
-Vào tab Deployments, bấm ⋯ ở bản trên cùng rồi chọn Redeploy.
-
-Bước 5: Kiểm tra
-
-Mở linhmkey86.vercel.app/admin.html, đăng nhập bằng linhmkey@gmail.com và mật khẩu của bạn.
-Sửa thử một địa điểm rồi bấm Lưu. Nếu góc trên hiện chữ xanh "Đã lưu …" là dữ liệu đã kết nối thành công. Lúc này trong repo GitHub cũng sẽ có thêm một commit "Admin: cập nhật bản đồ".
-Sau đó vào 👤 Tài khoản để đổi mật khẩu.
-
-Nếu báo lỗi "Chưa cấu hình GITHUB_TOKEN", tức là bạn chưa Redeploy sau khi thêm biến. Nếu báo lỗi GitHub 403/404, tức là token chưa chọn đúng repo hoặc chưa cấp quyền Contents: Read and write.
-
-Nếu bạn thấy các bước này rắc rối, cứ bấm Connect GitHub và gửi mình tên repo, mình sẽ làm bước 1 giúp bạn. Bạn chỉ cần làm bước 2 đến 4.

@@ -11,7 +11,7 @@ module.exports = async function handler(req, res) {
     if (req.method !== "POST") return send(res, 405, { error: "Method not allowed" });
     const auth = await checkAdmin(req);
     if (!auth.ok) return send(res, auth.status, { error: auth.error });
-    if (!store.configured()) return send(res, 503, { error: "Chưa cấu hình GITHUB_TOKEN trên Vercel" });
+    if (!store.configured()) return send(res, 503, { error: store.missing() });
     const body = await readJson(req);
     const m = /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(String(body.data || ""));
     if (!m) return send(res, 400, { error: "Ảnh không hợp lệ (chỉ nhận JPG, PNG, WEBP)" });

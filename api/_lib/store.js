@@ -20,6 +20,15 @@ function configured() {
   return Boolean(r.full && r.token);
 }
 
+// Lý do chưa lưu được (để báo lỗi rõ ràng cho admin)
+function missing() {
+  if (LOCAL) return "";
+  const r = repoInfo();
+  if (!r.token) return "Vercel chưa có biến GITHUB_TOKEN. Vào Vercel → Settings → Environment Variables thêm GITHUB_TOKEN, rồi vào Deployments → ⋯ → Redeploy.";
+  if (!r.full) return "Vercel chưa biết repo GitHub. Hãy kết nối project với repo (Vercel → Settings → Git) hoặc thêm biến GITHUB_REPO = tên-tài-khoản/tên-repo, rồi Redeploy.";
+  return "";
+}
+
 function safePath(p) {
   const clean = String(p || "").replace(/\\/g, "/").replace(/^\/+/, "");
   if (!clean || clean.split("/").some((s) => s === ".." || s === "")) throw new Error("Đường dẫn không hợp lệ");
@@ -93,4 +102,4 @@ async function writeFile(p, content, message) {
   throw new Error("Không ghi được " + p + " sau nhiều lần thử");
 }
 
-module.exports = { readFile, writeFile, configured, repoInfo, LOCAL };
+module.exports = { readFile, writeFile, configured, missing, repoInfo, LOCAL };
