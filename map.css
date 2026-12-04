@@ -448,3 +448,27 @@ label.search { display: block; }
   .sheet-scroll { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); }
   body.sheet-half .leaflet-bottom { bottom: 55vh; }
 }
+
+/* Lịch trình: "1. Tên" một dòng, không khung */
+.tlist { display: grid; gap: 2px; }
+.trow { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 4px; border: 0; border-radius: 10px; background: none; text-align: left; cursor: pointer; }
+.trow:hover { background: var(--cream); }
+.trow .num {
+  flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--roast); color: #fff; font-weight: 900; font-size: .82rem; border: 3px solid var(--foam); box-shadow: 0 0 0 2px var(--roast);
+}
+.trow .tt { flex: 1; min-width: 0; font-weight: 800; font-size: .95rem; color: var(--espresso); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Cuộn mượt và luôn xem được đến cuối */
+.sheet-scroll {
+  min-height: 0; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: var(--latte) transparent;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 72px) !important;
+}
+.sheet-scroll::-webkit-scrollbar { width: 6px; }
+.sheet-scroll::-webkit-scrollbar-thumb { background: var(--latte); border-radius: 3px; }
+@media (max-width: 899px) {
+  body.sheet-half .sheet { --sh: 55vh; --sh: 55dvh; }
+  body.sheet-full .sheet { --sh: calc(100dvh - var(--below-top, 110px) - 8px); }
+  .sheet { max-height: calc(100dvh - var(--below-top, 110px) - 8px); }
+  body.sheet-half .leaflet-bottom { bottom: 55dvh; }
+}
