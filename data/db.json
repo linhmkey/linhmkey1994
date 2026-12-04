@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-22T10:00:00.000Z",
+  "updatedAt": "2026-12-04T17:16:12.551Z",
   "settings": {
     "title": "Map Local Bình Thuận",
     "subtitle": "Bản đồ du lịch địa phương do Thoai Mai House giới thiệu",
@@ -10,26 +10,6 @@
       "zoom": 11
     }
   },
-  "areas": [
-    {
-      "id": "binh-thuan",
-      "name": "Toàn Bình Thuận",
-      "lat": 10.9678946,
-      "lng": 108.0377487,
-      "zoom": 11,
-      "link": "https://www.google.com/maps/place/B%C3%ACnh+Thu%E1%BA%ADn/@10.9678946,108.0377487,11z",
-      "color": "#3a86c8"
-    },
-    {
-      "id": "trung-tam-phan-thiet",
-      "name": "Trung Tâm Phan Thiết",
-      "lat": 10.9281215,
-      "lng": 108.0983994,
-      "zoom": 15,
-      "link": "https://www.google.com/maps/place/Phan+Thi%E1%BA%BFt/@10.9285253,108.0933297,15z",
-      "color": "#f08a24"
-    }
-  ],
   "categories": [
     {
       "id": "phong-o",
@@ -130,6 +110,18 @@
   ],
   "tours": [
     {
+      "id": "kham-pha-trung-tam-phan-thiet",
+      "name": "Khám Phá Trung Tâm Phan Thiết",
+      "note": "",
+      "mode": "driving",
+      "stops": [
+        {
+          "placeId": "thoai-mai-house-view-bien",
+          "note": ""
+        }
+      ]
+    },
+    {
       "id": "mot-buoi-o-doi-duong",
       "name": "Một buổi ở Đồi Dương",
       "note": "Lịch trình mẫu: nhận phòng, đi bộ ra biển, cà phê ngắm hoàng hôn.",
@@ -148,6 +140,26 @@
           "note": "Cà phê buổi chiều"
         }
       ]
+    }
+  ],
+  "areas": [
+    {
+      "id": "binh-thuan",
+      "name": "Toàn Bình Thuận",
+      "lat": 10.9678946,
+      "lng": 108.0377487,
+      "zoom": 11,
+      "link": "https://www.google.com/maps/place/B%C3%ACnh+Thu%E1%BA%ADn/@10.9678946,108.0377487,11z",
+      "color": "#3a86c8"
+    },
+    {
+      "id": "trung-tam-phan-thiet",
+      "name": "Trung Tâm Phan Thiết",
+      "lat": 10.9281215,
+      "lng": 108.0983994,
+      "zoom": 15,
+      "link": "https://www.google.com/maps/place/Phan+Thi%E1%BA%BFt/@10.9285253,108.0933297,15z",
+      "color": "#f08a24"
     }
   ]
 }
