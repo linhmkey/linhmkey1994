@@ -513,6 +513,7 @@
     drawMarkers();
     if (u.p && placeById[u.p]) { openPlace(u.p, true); return; }
     render();
+    if (innerWidth < 900) setSheet("peek");
     if (u.k && areaById[u.k]) { openArea(u.k); return; }
     if (db.places.length) setTimeout(fitVisible, 80);
   }).catch(function () {
