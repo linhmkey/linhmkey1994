@@ -384,3 +384,36 @@ label.search { display: block; }
   .leaflet-bottom { bottom: 104px; }
   body.sheet-half .leaflet-bottom { bottom: 42%; }
 }
+
+/* ---------- Danh sách bấm để mở (điện thoại) ---------- */
+.list-btn { display: none; }
+@media (max-width: 899px) {
+  body.sheet-closed .sheet { --peek: 0px; box-shadow: none; }
+  .list-btn {
+    position: fixed; z-index: 1000; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); transform: translateX(-50%);
+    display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 0; border-radius: 999px;
+    background: var(--roast); color: #fff; font: 800 .8rem var(--font-body); box-shadow: 0 6px 18px rgba(20,58,52,.3); cursor: pointer;
+    transition: opacity .2s, transform .2s;
+  }
+  .list-btn svg { width: 15px; height: 15px; }
+  .list-btn b { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: rgba(255,255,255,.22); display: grid; place-items: center; font-size: .72rem; }
+  body:not(.sheet-closed) .list-btn { opacity: 0; pointer-events: none; transform: translate(-50%, 20px); }
+  body.sheet-closed .leaflet-bottom { bottom: 0; }
+
+  /* Nút nhỏ hơn */
+  .area { height: 28px; font-size: .72rem; }
+  .chip { height: 28px; font-size: .74rem; }
+  .icon-btn { width: 32px; height: 32px; }
+  .map-ctrl button { width: 32px; height: 32px; }
+  .actions { grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); }
+  .act { padding: 6px 2px; font-size: .64rem; }
+  .act i { width: 28px; height: 28px; }
+  .act i svg { width: 14px; height: 14px; }
+  .act.zalo i { font-size: .62rem; }
+  .btn { height: 32px; padding: 0 11px; font-size: .76rem; }
+  .btn svg { width: 14px; height: 14px; }
+  .btn.block { height: 40px; }
+  .back-row .icon-btn { width: 32px; height: 32px; }
+  .modes button { height: 30px; }
+}
+@media (max-width: 899px) { .list-btn { white-space: nowrap; } }
