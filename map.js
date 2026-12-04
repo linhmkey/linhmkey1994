@@ -438,13 +438,16 @@
     scrollTop();
   }
 
+  $("#sheet").addEventListener("click", function (e) {
+    if (innerWidth < 900 && sheetState() === "peek" && !e.target.closest("#handle")) setSheet("half");
+  });
   var listBtn = $("#list-btn");
   if (listBtn) listBtn.onclick = function () {
     if (state.view.type !== "list") { state.view = { type: "list" }; state.stack = []; activeId = null; clearRoute(); renderChips(); drawMarkers(); render(); setUrl(); }
     setSheet("half"); scrollTop();
   };
   map.on("click", function () {
-    if (innerWidth < 900 && sheetState() !== "closed") setSheet("closed");
+    if (innerWidth < 900 && sheetState() !== "peek") setSheet("peek");
   });
 
   /* ---------- Kéo bảng thông tin (điện thoại) ---------- */
@@ -460,9 +463,9 @@
     });
     function end(e) {
       if (!dragging) return; dragging = false; sheet.classList.remove("dragging"); sheet.style.transform = "";
-      if (!moved) { setSheet({ closed: "half", peek: "half", half: "full", full: "half" }[sheetState()]); return; }
+      if (!moved) { setSheet(sheetState() === "peek" || sheetState() === "closed" ? "half" : "peek"); return; }
       var visible = innerHeight - (startT + (e.clientY - startY)), H = innerHeight;
-      setSheet(visible < H * .25 ? "closed" : visible < H * .7 ? "half" : "full");
+      setSheet(visible < H * .25 ? "peek" : visible < H * .7 ? "half" : "full");
     }
     handle.addEventListener("pointerup", end); handle.addEventListener("pointercancel", end);
   })();
@@ -519,7 +522,7 @@
     drawMarkers();
     if (u.p && placeById[u.p]) { openPlace(u.p, true); return; }
     render();
-    if (innerWidth < 900) setSheet("closed");
+    if (innerWidth < 900) setSheet("peek");
     if (u.k && areaById[u.k]) { openArea(u.k); return; }
     if (db.places.length) setTimeout(fitVisible, 80);
   }).catch(function () {
