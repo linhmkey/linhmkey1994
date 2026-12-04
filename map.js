@@ -305,8 +305,7 @@
       html += places.length ? '<div class="list">' + places.map(function (p) { return pcard(p); }).join("") + "</div>" : '<p class="empty">Chưa có địa điểm phù hợp.</p>';
     } else {
       html += '<div class="tlist">' + tours.map(function (t, i) {
-        return '<button class="trow" type="button" data-tour="' + esc(t.id) + '"><span class="tn">' + (i + 1) + '</span><span class="tt">' + esc(t.name) +
-          "<small>" + tourPlaces(t).length + " điểm dừng</small></span><svg><use href=\"#i-next\"/></svg></button>";
+        return '<button class="trow" type="button" data-tour="' + esc(t.id) + '"><span class="num">' + (i + 1) + '</span><span class="tt">' + esc(t.name) + "</span></button>";
       }).join("") + "</div>";
     }
     view.innerHTML = html;
@@ -345,7 +344,7 @@
       html += '<h2 class="section-title">Album ảnh</h2><div class="gallery">' + photos.map(function (u) { return '<button type="button" data-img="' + esc(u) + '"><img src="' + esc(u) + '" alt="" loading="lazy"></button>'; }).join("") + "</div>";
     }
     var inTours = db.tours.filter(function (t) { return t.stops.some(function (s) { return s.placeId === p.id; }); });
-    if (inTours.length) html += '<h2 class="section-title">Có trong lịch trình</h2><div class="tlist">' + inTours.map(function (t) { var n = db.tours.filter(function (x) { return tourPlaces(x).length; }).indexOf(t) + 1; return '<button class="trow" type="button" data-tour="' + esc(t.id) + '"><span class="tn">' + (n || "•") + '</span><span class="tt">' + esc(t.name) + "<small>" + t.stops.length + ' điểm dừng</small></span><svg><use href="#i-next"/></svg></button>'; }).join("") + "</div>";
+    if (inTours.length) html += '<h2 class="section-title">Có trong lịch trình</h2><div class="tlist">' + inTours.map(function (t) { var n = db.tours.filter(function (x) { return tourPlaces(x).length; }).indexOf(t) + 1; return '<button class="trow" type="button" data-tour="' + esc(t.id) + '"><span class="num">' + (n || "•") + '</span><span class="tt">' + esc(t.name) + "</span></button>"; }).join("") + "</div>";
     var near = db.places.filter(function (o) { return o.id !== p.id && hasCoords(o); })
       .map(function (o) { return { p: o, d: hav(p, o) }; }).sort(function (a, b) { return a.d - b.d; }).slice(0, 4);
     if (near.length) html += '<h2 class="section-title">Gần đây</h2><div class="list">' + near.map(function (n) { return pcard(n.p, '<small class="tour-line">' + fmtKm(n.d) + " từ đây</small>"); }).join("") + "</div>";
