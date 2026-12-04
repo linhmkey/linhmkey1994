@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T17:17:26.206Z",
+  "updatedAt": "2026-12-04T17:22:53.588Z",
   "settings": {
     "title": "Map Local Bình Thuận",
     "subtitle": "Bản đồ du lịch địa phương do Thoai Mai House giới thiệu",
@@ -58,6 +58,13 @@
       "name": "Nhà Hàng",
       "icon": "🍽️",
       "color": "#d4a017",
+      "note": ""
+    },
+    {
+      "id": "cho",
+      "name": "Chợ",
+      "icon": "📍",
+      "color": "#2a9d8f",
       "note": ""
     }
   ],
