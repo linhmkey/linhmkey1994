@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T17:22:53.588Z",
+  "updatedAt": "2026-12-04T17:24:07.262Z",
   "settings": {
     "title": "Map Local Bình Thuận",
     "subtitle": "Bản đồ du lịch địa phương do Thoai Mai House giới thiệu",
@@ -69,6 +69,19 @@
     }
   ],
   "places": [
+    {
+      "id": "cho-phan-thiet",
+      "name": "Chợ Phan Thiết",
+      "categoryId": "cho",
+      "lat": 10.925981242002724,
+      "lng": 108.09699703804517,
+      "cover": "",
+      "photos": [],
+      "note": "Chợ Nhiều đồ ăn lúc 8h sáng đến 3h Chiều  (Sáng Đông Hơn )",
+      "phone": "",
+      "address": "Lý Thường Kiệt, Phan Thiết, Lâm Đồng 70000, Vietnam",
+      "mapLink": ""
+    },
     {
       "id": "thoai-mai-house-view-bien",
       "name": "Thoai Mai House | Hẻm 40 Lê Lợi (View Biển)",
