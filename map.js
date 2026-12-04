@@ -230,8 +230,8 @@
 
   /* ---------- Giao diện ---------- */
   var view = $("#view");
-  function setSheet(s) { if (innerWidth >= 900) return; document.body.classList.remove("sheet-peek", "sheet-half", "sheet-full"); document.body.classList.add("sheet-" + s); }
-  function sheetState() { return ["peek", "half", "full"].filter(function (s) { return document.body.classList.contains("sheet-" + s); })[0] || "half"; }
+  function setSheet(s) { if (innerWidth >= 900) return; document.body.classList.remove("sheet-peek", "sheet-half", "sheet-full", "sheet-closed"); document.body.classList.add("sheet-" + s); }
+  function sheetState() { return ["closed", "peek", "half", "full"].filter(function (s) { return document.body.classList.contains("sheet-" + s); })[0] || "half"; }
 
   function renderChips() {
     var counts = {}; db.places.forEach(function (p) { counts[p.categoryId] = (counts[p.categoryId] || 0) + 1; });
@@ -295,6 +295,7 @@
 
   function renderList() {
     var places = filteredPlaces();
+    var lc = $("#list-count"); if (lc) lc.textContent = places.length;
     if (state.userLoc) places.sort(function (a, b) { return hav(state.userLoc, a) - hav(state.userLoc, b); });
     var tours = db.tours.filter(function (t) { return tourPlaces(t).length; });
     var html = "";
@@ -415,7 +416,7 @@
     }
     state.view = { type: "place", id: id };
     render(); scrollTop(); setActive(id);
-    if (sheetState() === "peek" || sheetState() === "full") setSheet("half");
+    if (sheetState() !== "half") setSheet("half");
     if (fly !== false) setTimeout(function () { focusLatLng({ lat: +p.lat, lng: +p.lng }, Math.max(map.getZoom(), 16)); }, 40);
     setUrl("p", id);
   }
@@ -437,8 +438,13 @@
     scrollTop();
   }
 
+  var listBtn = $("#list-btn");
+  if (listBtn) listBtn.onclick = function () {
+    if (state.view.type !== "list") { state.view = { type: "list" }; state.stack = []; activeId = null; clearRoute(); renderChips(); drawMarkers(); render(); setUrl(); }
+    setSheet("half"); scrollTop();
+  };
   map.on("click", function () {
-    if (innerWidth < 900 && sheetState() !== "peek") setSheet("peek");
+    if (innerWidth < 900 && sheetState() !== "closed") setSheet("closed");
   });
 
   /* ---------- Kéo bảng thông tin (điện thoại) ---------- */
@@ -454,9 +460,9 @@
     });
     function end(e) {
       if (!dragging) return; dragging = false; sheet.classList.remove("dragging"); sheet.style.transform = "";
-      if (!moved) { setSheet({ peek: "half", half: "full", full: "half" }[sheetState()]); return; }
+      if (!moved) { setSheet({ closed: "half", peek: "half", half: "full", full: "half" }[sheetState()]); return; }
       var visible = innerHeight - (startT + (e.clientY - startY)), H = innerHeight;
-      setSheet(visible < H * .3 ? "peek" : visible < H * .7 ? "half" : "full");
+      setSheet(visible < H * .25 ? "closed" : visible < H * .7 ? "half" : "full");
     }
     handle.addEventListener("pointerup", end); handle.addEventListener("pointercancel", end);
   })();
@@ -513,7 +519,7 @@
     drawMarkers();
     if (u.p && placeById[u.p]) { openPlace(u.p, true); return; }
     render();
-    if (innerWidth < 900) setSheet("peek");
+    if (innerWidth < 900) setSheet("closed");
     if (u.k && areaById[u.k]) { openArea(u.k); return; }
     if (db.places.length) setTimeout(fitVisible, 80);
   }).catch(function () {
