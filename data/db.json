@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T17:16:12.551Z",
+  "updatedAt": "2026-12-04T17:16:54.966Z",
   "settings": {
     "title": "Map Local Bình Thuận",
     "subtitle": "Bản đồ du lịch địa phương do Thoai Mai House giới thiệu",
@@ -109,6 +109,18 @@
     }
   ],
   "tours": [
+    {
+      "id": "tour-phan-thiet-mui-ne",
+      "name": "Tour Phan Thiết - Mũi Né",
+      "note": "",
+      "mode": "driving",
+      "stops": [
+        {
+          "placeId": "thoai-mai-house-view-bien",
+          "note": ""
+        }
+      ]
+    },
     {
       "id": "kham-pha-trung-tam-phan-thiet",
       "name": "Khám Phá Trung Tâm Phan Thiết",
