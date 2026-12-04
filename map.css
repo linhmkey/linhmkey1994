@@ -350,7 +350,7 @@ label.search { display: block; }
   .zoom-far .pin { transform: rotate(-45deg) scale(.85); }
 
   body.sheet-peek .sheet { --peek: 104px; }
-  body.sheet-half .sheet { --peek: 42%; }
+  body.sheet-half .sheet { --peek: 55%; }
   .sheet { border-radius: 18px 18px 0 0; }
   .handle { height: 20px; }
   .sheet-scroll { padding: 0 12px calc(env(safe-area-inset-bottom, 0px) + 18px); }
@@ -417,3 +417,14 @@ label.search { display: block; }
   .modes button { height: 30px; }
 }
 @media (max-width: 899px) { .list-btn { white-space: nowrap; } }
+
+/* Thanh bấm mở/thu gọn (điện thoại) */
+@media (max-width: 899px) {
+  .handle { position: relative; height: 30px; width: 100%; cursor: pointer; }
+  .handle .chev { position: absolute; right: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: var(--roast); transform: rotate(180deg); transition: transform .3s; }
+  body.sheet-half .handle .chev, body.sheet-full .handle .chev { transform: rotate(0deg); }
+  body.sheet-peek .sheet { --peek: 108px; }
+  body.sheet-peek .sheet-scroll { overflow: hidden; }
+  body.sheet-peek .sheet .sheet-scroll { cursor: pointer; }
+}
+@media (max-width: 899px) { body.sheet-half .leaflet-bottom { bottom: 55%; } body.sheet-peek .leaflet-bottom { bottom: 108px; } }

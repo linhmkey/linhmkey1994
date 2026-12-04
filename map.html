@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Mulish:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="map.css?v=4">
+  <link rel="stylesheet" href="map.css?v=5">
 </head>
-<body class="sheet-closed">
+<body class="sheet-peek">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></g></symbol>
@@ -59,10 +59,8 @@
     <button type="button" id="layer-btn" aria-label="Đổi kiểu bản đồ"><svg><use href="#i-layers"/></svg></button>
   </div>
 
-  <button class="list-btn" id="list-btn" type="button"><svg><use href="#i-search"/></svg>Xem địa điểm <b id="list-count"></b></button>
-
   <aside class="sheet" id="sheet" aria-label="Thông tin địa điểm">
-    <button class="handle" id="handle" type="button" aria-label="Kéo hoặc nhấn để mở rộng"><i></i></button>
+    <button class="handle" id="handle" type="button" aria-label="Bấm để mở hoặc thu gọn danh sách"><i></i><svg class="chev"><use href="#i-down"/></svg></button>
     <div class="sheet-scroll" id="sheet-scroll">
       <div id="view"></div>
     </div>
@@ -79,6 +77,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="map.js?v=4"></script>
+  <script src="map.js?v=5"></script>
 </body>
 </html>
